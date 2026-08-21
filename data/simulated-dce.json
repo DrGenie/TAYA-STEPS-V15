@@ -1,0 +1,10 @@
+{
+  "status": "SIMULATED DATA ONLY",
+  "build": "V15",
+  "purpose": "Human-readable provenance manifest for the public TAYA-STEPS early anxiety support navigator demonstration.",
+  "canonicalModel": "data/models/taya-sim-dce.json",
+  "canonicalServiceScenarios": "data/service-scenarios.json",
+  "generatedRuntimeBundle": "assets/model-data.js",
+  "generationScript": "scripts/build-runtime-data.mjs",
+  "note": "The versioned canonical files are the source of truth. Runtime model data are generated from them and checked during the repository test suite."
+}

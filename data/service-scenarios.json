@@ -1,0 +1,184 @@
+{
+  "status": "SIMULATED DATA ONLY",
+  "build": "V15",
+  "scenarioVersion": "SIM-SVC-2026.15",
+  "serviceOptions": [
+    {
+      "id": "flex_guided",
+      "name": "Flexible guided start",
+      "summary": "Start quickly, choose video or in person, and have a short practitioner check-in each week.",
+      "values": {
+        "wait": "one_week",
+        "mode": "choice",
+        "support": "brief_weekly",
+        "parent": "youth_choice",
+        "continuity": "same",
+        "cost": "zero"
+      }
+    },
+    {
+      "id": "clinic_continuity",
+      "name": "In-person continuity",
+      "summary": "Meet the same practitioner in person for structured sessions, with parent or carer involvement at key points.",
+      "values": {
+        "wait": "two_weeks",
+        "mode": "in_person",
+        "support": "structured",
+        "parent": "first_review",
+        "continuity": "same",
+        "cost": "twenty"
+      }
+    },
+    {
+      "id": "video_fast",
+      "name": "Fast video support",
+      "summary": "Start within a week by video, with brief weekly check-ins and flexible parent or carer involvement.",
+      "values": {
+        "wait": "one_week",
+        "mode": "video",
+        "support": "brief_weekly",
+        "parent": "youth_choice",
+        "continuity": "team",
+        "cost": "zero"
+      }
+    },
+    {
+      "id": "family_supported",
+      "name": "Family-supported structured care",
+      "summary": "Structured practitioner sessions with regular parent or carer involvement and continuity with the same practitioner.",
+      "values": {
+        "wait": "two_weeks",
+        "mode": "in_person",
+        "support": "structured",
+        "parent": "regular",
+        "continuity": "same",
+        "cost": "twenty"
+      }
+    },
+    {
+      "id": "self_directed",
+      "name": "Self-directed online start",
+      "summary": "Begin quickly with self-guided activities and choose when to involve a parent or carer, with practitioner help available if needed.",
+      "values": {
+        "wait": "one_week",
+        "mode": "video",
+        "support": "self_guided",
+        "parent": "youth_choice",
+        "continuity": "team",
+        "cost": "zero"
+      }
+    },
+    {
+      "id": "choice_structured",
+      "name": "Flexible structured support",
+      "summary": "Choose video or in person for structured sessions with the same practitioner and parent or carer involvement at key points.",
+      "values": {
+        "wait": "four_weeks",
+        "mode": "choice",
+        "support": "structured",
+        "parent": "first_review",
+        "continuity": "same",
+        "cost": "fifty"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "balanced",
+      "label": "Balanced simulated service scenario",
+      "version": "SIM-SVC-BAL-2026.12",
+      "description": "A broad simulated menu used to demonstrate how TAYA-STEPS ranks only the options included in the active demonstration service menu.",
+      "availability": {
+        "flex_guided": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "clinic_continuity": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "video_fast": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "family_supported": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "self_directed": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "choice_structured": {
+          "available": false,
+          "reason": "Excluded from this simulated scenario because the modelled four-week wait and $50 cost combination is not offered in this demonstration set."
+        }
+      }
+    },
+    {
+      "id": "digital_first",
+      "label": "Digital-first simulated scenario",
+      "version": "SIM-SVC-DIG-2026.12",
+      "description": "A simulated service menu with more limited face-to-face capacity and greater digital availability.",
+      "availability": {
+        "flex_guided": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "clinic_continuity": {
+          "available": false,
+          "reason": "Excluded to represent limited face-to-face capacity in this simulated scenario."
+        },
+        "video_fast": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "family_supported": {
+          "available": false,
+          "reason": "Excluded to represent limited structured face-to-face capacity in this simulated scenario."
+        },
+        "self_directed": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "choice_structured": {
+          "available": true,
+          "reason": "Included as the higher-intensity flexible option in this simulated scenario."
+        }
+      }
+    },
+    {
+      "id": "continuity_limited",
+      "label": "Continuity-limited simulated scenario",
+      "version": "SIM-SVC-CON-2026.12",
+      "description": "A simulated service menu in which capacity constraints reduce access to options guaranteeing the same practitioner.",
+      "availability": {
+        "flex_guided": {
+          "available": false,
+          "reason": "Excluded because guaranteed same-practitioner continuity is unavailable in this simulated scenario."
+        },
+        "clinic_continuity": {
+          "available": false,
+          "reason": "Excluded because guaranteed same-practitioner continuity is unavailable in this simulated scenario."
+        },
+        "video_fast": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "family_supported": {
+          "available": false,
+          "reason": "Excluded because guaranteed same-practitioner continuity is unavailable in this simulated scenario."
+        },
+        "self_directed": {
+          "available": true,
+          "reason": "Included in this simulated service scenario."
+        },
+        "choice_structured": {
+          "available": false,
+          "reason": "Excluded because guaranteed same-practitioner continuity is unavailable in this simulated scenario."
+        }
+      }
+    }
+  ],
+  "note": "Demonstration service configurations and availability rules only. They are not claims about current Australian services."
+}

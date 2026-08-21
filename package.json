@@ -1,0 +1,12 @@
+{
+  "name": "taya-steps-v15",
+  "version": "15.0.0",
+  "private": true,
+  "description": "TAYA-STEPS early anxiety support platform: separate simulated adolescent and parent/carer DCE models, interactive service-design simulator, personalised support navigator, trusted Australian service matching, support handoff and next-step planning.",
+  "scripts": {
+    "test": "node tests/model.test.js && node tests/service-matcher.test.js && node tests/research.test.js && node tests/static.test.js && node scripts/validate-model-pipeline.mjs && node scripts/validate-trusted-services.mjs && node scripts/check-css.mjs && node scripts/audit.mjs",
+    "audit": "node scripts/audit.mjs",
+    "build:model": "node scripts/build-runtime-data.mjs"
+  },
+  "license": "MIT"
+}

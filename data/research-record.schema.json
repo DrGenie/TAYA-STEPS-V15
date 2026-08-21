@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:taya-steps:research-record:1.2",
+  "title": "TAYA-STEPS V15 research record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "build",
+    "modelVersion",
+    "scenarioVersion",
+    "sessionId",
+    "dyadId",
+    "createdAt",
+    "activeScenarioId",
+    "deploymentMode",
+    "events",
+    "transport"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "TAYA-STEPS-RESEARCH-1.2"
+    },
+    "build": {
+      "const": "V15"
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trustedServiceDataVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^SESSION-"
+    },
+    "dyadId": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^DYAD-"
+        }
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "activeScenarioId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participantMode": {
+      "type": "string"
+    },
+    "deploymentMode": {
+      "type": "string",
+      "enum": [
+        "demo",
+        "study"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "at",
+          "type",
+          "payload"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "adolescent": {
+      "$ref": "#/$defs/profileOrNull"
+    },
+    "parent": {
+      "$ref": "#/$defs/profileOrNull"
+    },
+    "sharedDecision": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "feedback": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "endpointConfigured",
+        "submitted",
+        "submittedAt"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "endpointConfigured": {
+          "type": "boolean"
+        },
+        "submitted": {
+          "type": "boolean"
+        },
+        "submittedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "roleDecision": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "discardedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "actionPlan": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "followUpDate",
+            "resourceId",
+            "note"
+          ],
+          "properties": {
+            "action": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "followUpDate": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "resourceId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "profileOrNull": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "posterior",
+            "answers",
+            "validationAnswers",
+            "completed",
+            "validationCompleted",
+            "recommendationSnapshot",
+            "validationOrder"
+          ],
+          "properties": {
+            "posterior": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            },
+            "answers": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "validationAnswers": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "completed": {
+              "type": "boolean"
+            },
+            "validationCompleted": {
+              "type": "boolean"
+            },
+            "recommendationSnapshot": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "validationOrder": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
